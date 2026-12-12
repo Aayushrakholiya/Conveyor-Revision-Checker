@@ -1,0 +1,347 @@
+#usda 1.0
+(
+    defaultPrim = "Conveyor"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+def Xform "Conveyor"
+{
+    custom string checker:assembly = "CV-01"
+    custom string checker:release = "R1"
+    def Xform "Base"
+    {
+        custom string checker:part = "BASE-100"
+        custom string checker:revision = "A"
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Belt"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 1)
+            float3 xformOp:scale = (4, 1, 0.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.07, 0.1, 0.13)]
+        }
+        def Cube "Rail0"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, -0.55, 0.91)
+            float3 xformOp:scale = (4.2, 0.09, 0.18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Leg00"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.65, -0.55, 0.45)
+            float3 xformOp:scale = (0.14, 0.14, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Leg01"
+        {
+            double size = 1
+            double3 xformOp:translate = (1.65, -0.55, 0.45)
+            float3 xformOp:scale = (0.14, 0.14, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Rail1"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0.55, 0.91)
+            float3 xformOp:scale = (4.2, 0.09, 0.18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Leg10"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.65, 0.55, 0.45)
+            float3 xformOp:scale = (0.14, 0.14, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Leg11"
+        {
+            double size = 1
+            double3 xformOp:translate = (1.65, 0.55, 0.45)
+            float3 xformOp:scale = (0.14, 0.14, 0.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread0"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.82, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread1"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.54, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread2"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.26, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread3"
+        {
+            double size = 1
+            double3 xformOp:translate = (-0.98, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread4"
+        {
+            double size = 1
+            double3 xformOp:translate = (-0.7, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread5"
+        {
+            double size = 1
+            double3 xformOp:translate = (-0.41999999999999993, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread6"
+        {
+            double size = 1
+            double3 xformOp:translate = (-0.1399999999999999, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread7"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.14000000000000012, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread8"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.42000000000000015, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread9"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.7000000000000004, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread10"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.9800000000000002, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread11"
+        {
+            double size = 1
+            double3 xformOp:translate = (1.26, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread12"
+        {
+            double size = 1
+            double3 xformOp:translate = (1.5400000000000003, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+        def Cube "Tread13"
+        {
+            double size = 1
+            double3 xformOp:translate = (1.8200000000000005, 0, 1.075)
+            float3 xformOp:scale = (0.014, 0.98, 0.012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+    }
+    def Xform "Drive"
+    {
+        custom string checker:part = "MTR-200"
+        custom string checker:revision = "B"
+        double3 xformOp:translate = (1.72, -0.76, 0.83)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Housing"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.48, 0.32, 0.36)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.03, 0.42, 0.47)]
+        }
+        def Cube "Gearbox"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.3, 0, 0)
+            float3 xformOp:scale = (0.18, 0.31, 0.3)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.37, 0.48, 0.54)]
+        }
+    }
+    def Xform "Sensor1"
+    {
+        custom string checker:part = "SNS-300"
+        custom string checker:revision = "A"
+        double3 xformOp:translate = (-1, -0.64, 1.29)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Body"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.19, 0.14, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.03, 0.42, 0.47)]
+        }
+        def Cube "Lens"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0.075, 0)
+            float3 xformOp:scale = (0.07, 0.016, 0.07)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+    def Xform "Bracket1"
+    {
+        custom string checker:part = "BRK-400"
+        custom string checker:revision = "C"
+        double3 xformOp:translate = (-1, -0.64, 1.04)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Foot"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.25, 0.18, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+        def Cube "Upright"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0.1)
+            float3 xformOp:scale = (0.09, 0.06, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+    def Xform "Bracket2"
+    {
+        custom string checker:part = "BRK-400"
+        custom string checker:revision = "C"
+        double3 xformOp:translate = (-1, 0.64, 1.04)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Foot"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.25, 0.18, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+        def Cube "Upright"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0.1)
+            float3 xformOp:scale = (0.09, 0.06, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+    def Xform "Sensor2"
+    {
+        custom string checker:part = "SNS-300"
+        custom string checker:revision = "A"
+        double3 xformOp:translate = (1, -0.64, 1.29)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Body"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.19, 0.14, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.03, 0.42, 0.47)]
+        }
+        def Cube "Lens"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0.075, 0)
+            float3 xformOp:scale = (0.07, 0.016, 0.07)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+    def Xform "Bracket3"
+    {
+        custom string checker:part = "BRK-400"
+        custom string checker:revision = "C"
+        double3 xformOp:translate = (1, -0.64, 1.04)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Foot"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.25, 0.18, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+        def Cube "Upright"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0.1)
+            float3 xformOp:scale = (0.09, 0.06, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+    def Xform "Bracket4"
+    {
+        custom string checker:part = "BRK-400"
+        custom string checker:revision = "C"
+        double3 xformOp:translate = (1, 0.64, 1.04)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        def Cube "Foot"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0)
+            float3 xformOp:scale = (0.25, 0.18, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+        def Cube "Upright"
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0.1)
+            float3 xformOp:scale = (0.09, 0.06, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.94, 0.48, 0.1)]
+        }
+    }
+}

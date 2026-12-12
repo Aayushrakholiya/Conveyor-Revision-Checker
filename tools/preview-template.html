@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CV-01 · Assembly readiness</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#1b3338;font:16px/1.45 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:3rem 5%}header{border-bottom:1px solid #b9c3bf;display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}h1{font:500 clamp(32px,5vw,60px)/1.04 Georgia,serif;margin:28px 0 10px}h2{font-size:18px}small{color:#45616a}svg{display:block;width:100%;max-height:340px;background:#e8ece7;border-radius:8px}polygon{cursor:pointer}polygon.active{stroke:#db842f;stroke-width:1}button{background:transparent;color:inherit;border:1px solid #8a9b98;padding:8px 13px;border-radius:5px;margin:3px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#153c40;color:white}table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:9px;border-bottom:1px solid #d9dfd9}th{font-size:.85em}tr.focus{background:#fff0da}td button{border:none;text-decoration:underline;padding:0}#detail{min-height:24px}#status{font-weight:650}section{overflow-x:auto}@media(max-width:600px){main{padding:18px 12px}td,th{padding:6px;font-size:14px}}
+</style><main><header><strong>CV-01 / Engineering review</strong><small>Release R1 · Offline demo</small></header><h1>Conveyor parts checker</h1><p id="status" aria-live="polite"></p><svg viewBox="0 0 690 320" aria-label="Isometric conveyor with selectable parts"><!--geometry--></svg><h2>Inventory scenario</h2><div id="controls"></div><h2>Released parts</h2><section><table><thead><tr><th>Part</th><th>Rev</th><th>Required</th><th>Available</th><th>Status</th></tr></thead><tbody></tbody></table></section><p id="detail"></p></main><script>
+const states=/*results*/null;
+let scenario="initial", selected="BRK-400";
+const labels={initial:"Opening stock",partial:"Two C received",received:"Four C received",offline:"ERP offline"};
+function draw(){
+ const state=states[scenario], count=state.lines.filter(r=>r.ready).length;
+ document.querySelector("#status").textContent=scenario==="offline"?"Inventory unavailable · readiness unknown":count+" of 4 part lines ready · "+(state.ready?"Assembly ready":"Assembly on hold");
+ for(const button of document.querySelectorAll("#controls button"))button.setAttribute("aria-pressed",button.value===scenario);
+ const body=document.querySelector("tbody");body.replaceChildren();
+ for(const line of state.lines){
+  const row=body.insertRow(), link=document.createElement("button");link.textContent=line.part;link.onclick=()=>select(line.part);row.insertCell().append(link);
+  for(const value of [line.rev,line.required,line.available??"Unknown",line.ready?"Ready":line.shortage===null?"Unknown":"Short "+line.shortage])row.insertCell().textContent=value;
+  if(line.part===selected){row.className="focus";const other=Object.entries(line.other).map(([r,q])=>q+" × revision "+r).join(", ");
+  document.querySelector("#detail").textContent=line.part+" · "+line.paths.length+" modeled positions · Other stock: "+(scenario==="offline"?"unknown":other||"none");}
+ }
+ for(const poly of document.querySelectorAll("polygon"))poly.classList.toggle("active",poly.dataset.part===selected);
+}
+function select(part){selected=part;draw()}
+for(const [key,label] of Object.entries(labels)){const b=document.createElement("button");b.textContent=label;b.value=key;b.onclick=()=>{scenario=key;draw()};document.querySelector("#controls").append(b)}
+document.querySelector("svg").onclick=e=>{if(e.target.dataset.part)select(e.target.dataset.part)};draw();
+</script></html>

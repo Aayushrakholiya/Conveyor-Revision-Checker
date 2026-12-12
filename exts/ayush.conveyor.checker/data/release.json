@@ -1,0 +1,9 @@
+{
+  "assembly": "CV-01", "release": "R1",
+  "rows": [
+    {"part":"BASE-100","rev":"A","required":1},
+    {"part":"MTR-200","rev":"B","required":1},
+    {"part":"SNS-300","rev":"A","required":2},
+    {"part":"BRK-400","rev":"C","required":4}
+  ]
+}

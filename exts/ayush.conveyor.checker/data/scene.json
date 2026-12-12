@@ -1,0 +1,46 @@
+{
+  "assembly": "CV-01",
+  "release": "R1",
+  "occurrences": [
+    {
+      "path": "/Conveyor/Base",
+      "part": "BASE-100",
+      "rev": "A"
+    },
+    {
+      "path": "/Conveyor/Drive",
+      "part": "MTR-200",
+      "rev": "B"
+    },
+    {
+      "path": "/Conveyor/Sensor1",
+      "part": "SNS-300",
+      "rev": "A"
+    },
+    {
+      "path": "/Conveyor/Bracket1",
+      "part": "BRK-400",
+      "rev": "C"
+    },
+    {
+      "path": "/Conveyor/Bracket2",
+      "part": "BRK-400",
+      "rev": "C"
+    },
+    {
+      "path": "/Conveyor/Sensor2",
+      "part": "SNS-300",
+      "rev": "A"
+    },
+    {
+      "path": "/Conveyor/Bracket3",
+      "part": "BRK-400",
+      "rev": "C"
+    },
+    {
+      "path": "/Conveyor/Bracket4",
+      "part": "BRK-400",
+      "rev": "C"
+    }
+  ]
+}

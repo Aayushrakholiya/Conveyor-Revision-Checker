@@ -1,0 +1,15 @@
+[package]
+version = "0.1.0"
+title = "Conveyor Parts and Revision Checker"
+description = "Check released parts against scene geometry and inventory."
+category = "Engineering"
+
+[dependencies]
+"omni.usd" = {}
+"omni.ui" = {}
+
+[[python.module]]
+name = "checker_core"
+
+[[python.module]]
+name = "conveyor_kit"
