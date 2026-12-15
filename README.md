@@ -10,11 +10,11 @@
 
 A planner needs to know whether to schedule assembly. Purchasing needs the exact revision and quantity to order. A technician needs to see where the brackets belong. The checker answers all three questions by comparing the released bill of materials, the parts placed in the 3D model, and the inventory available for each revision.
 
-| Moment | Revision B on hand | Revision C on hand | Decision for CV-01 |
-| --- | ---: | ---: | --- |
-| Before either delivery | 4 | 0 | Hold. All four revision-C brackets are missing. |
-| Two C brackets arrive | 4 | 2 | Hold. Two more are needed. |
-| Two more C brackets arrive | 4 | 4 | Parts check passes. Every released line is covered and the model matches. |
+| Moment                     | Revision B on hand | Revision C on hand | Decision for CV-01                                                        |
+| -------------------------- | -----------------: | -----------------: | ------------------------------------------------------------------------- |
+| Before either delivery     |                  4 |                  0 | Hold. All four revision-C brackets are missing.                           |
+| Two C brackets arrive      |                  4 |                  2 | Hold. Two more are needed.                                                |
+| Two more C brackets arrive |                  4 |                  4 | Parts check passes. Every released line is covered and the model matches. |
 
 Two details matter. If one bracket in the model still says B, receiving four C brackets clears the inventory shortage but leaves the model discrepancy open. If the inventory service goes offline, availability becomes **unknown**. Reporting zero in that situation could prompt someone to order parts already on the shelf.
 
@@ -22,13 +22,13 @@ CV-01, its geometry, and its inventory are fictional. “Ready” means the mode
 
 ## Why this stack?
 
-| Choice | Reason for this project |
-| --- | --- |
-| OpenUSD and NVIDIA Omniverse Kit | A spreadsheet can show a shortage. An OpenUSD stage also gives each bracket placement an address in the model. The Kit extension uses those addresses to highlight all four positions when a user picks BRK-400, or select the parts-list row when a user picks bracket geometry. |
-| Python | The work is reading records and comparing identifiers, revisions, and quantities. One dependency-free Python module implements those rules for both the Kit panel and the command line. A C++ build would add setup for reviewers without changing the decision the checker makes. |
-| SQLite behind a local HTTP endpoint | SQLite makes the stockroom repeatable on a laptop. An HTTP boundary lets the client experience the inventory system as a separate service, including outages. A production ERP connection would require its own adapter and credentials. |
-| JSON release and portable scene manifest | The released parts list supplies the requirement independently of the model. The command line uses a scene manifest generated alongside the USDA file, so the same checks can run without a Kit installation. Kit reads the open stage directly. |
-| Standalone HTML | A reviewer can explore the three inventory scenarios with just a browser. The page embeds precomputed checker results and geometry from the sample, so no server or GPU setup is required for the preview. |
+| Choice                                   | Reason for this project                                                                                                                                                                                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OpenUSD and NVIDIA Omniverse Kit         | A spreadsheet can show a shortage. An OpenUSD stage also gives each bracket placement an address in the model. The Kit extension uses those addresses to highlight all four positions when a user picks BRK-400, or select the parts-list row when a user picks bracket geometry.  |
+| Python                                   | The work is reading records and comparing identifiers, revisions, and quantities. One dependency-free Python module implements those rules for both the Kit panel and the command line. A C++ build would add setup for reviewers without changing the decision the checker makes. |
+| SQLite behind a local HTTP endpoint      | SQLite makes the stockroom repeatable on a laptop. An HTTP boundary lets the client experience the inventory system as a separate service, including outages. A production ERP connection would require its own adapter and credentials.                                           |
+| JSON release and portable scene manifest | The released parts list supplies the requirement independently of the model. The command line uses a scene manifest generated alongside the USDA file, so the same checks can run without a Kit installation. Kit reads the open stage directly.                                   |
+| Standalone HTML                          | A reviewer can explore the three inventory scenarios with just a browser. The page embeds precomputed checker results and geometry from the sample, so no server or GPU setup is required for the preview.                                                                         |
 
 ## Run the live checker on Windows
 
@@ -72,13 +72,13 @@ python -m unittest discover -s tests -v
 
 For the Kit smoke check, enable the extension, open CV-01, then run [kit_smoke.py](tools/kit_smoke.py) in Kit’s Script Editor. It checks the eight modeled occurrences and selects the four bracket roots. You can then check selection in the viewport by hand.
 
-| To explore | Start here |
-| --- | --- |
-| How a part passes or fails | [Shared reconciliation logic](exts/ayush.conveyor.checker/checker_core/__init__.py) |
-| What engineering released | [Released bill of materials](exts/ayush.conveyor.checker/data/release.json) |
-| How the panel connects a row to the model | [Kit extension](exts/ayush.conveyor.checker/conveyor_kit/extension.py) |
-| What the simulated stockroom returns | [Inventory service](service/inventory.py) |
-| How to regenerate the sample USDA and manifest | [Scene generator](tools/make_scene.py) |
+| To explore                                     | Start here                                                                          |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| How a part passes or fails                     | [Shared reconciliation logic](exts/ayush.conveyor.checker/checker_core/__init__.py) |
+| What engineering released                      | [Released bill of materials](exts/ayush.conveyor.checker/data/release.json)         |
+| How the panel connects a row to the model      | [Kit extension](exts/ayush.conveyor.checker/conveyor_kit/extension.py)              |
+| What the simulated stockroom returns           | [Inventory service](service/inventory.py)                                           |
+| How to regenerate the sample USDA and manifest | [Scene generator](tools/make_scene.py)                                              |
 
 ### Optional FastAPI server
 

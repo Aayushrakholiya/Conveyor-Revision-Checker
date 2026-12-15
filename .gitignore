@@ -1,3 +1,10 @@
+# FILE : .gitignore
+# PROJECT : Conveyor Parts and Revision Checker
+# PROGRAMMER : Ayushkumar Rakholiya
+# FIRST VERSION : 2026-12-12
+# DESCRIPTION :
+# Exclude Python caches, local environments, and mutable SQLite inventory files.
+
 __pycache__/
 *.py[cod]
 .venv/

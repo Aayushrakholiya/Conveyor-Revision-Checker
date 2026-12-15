@@ -1,3 +1,10 @@
+# FILE : extension.toml
+# PROJECT : Conveyor Parts and Revision Checker
+# PROGRAMMER : Ayushkumar Rakholiya
+# FIRST VERSION : 2026-12-12
+# DESCRIPTION :
+# Declare the Kit extension metadata, runtime dependencies, and Python entry modules.
+
 [package]
 version = "0.1.0"
 title = "Conveyor Parts and Revision Checker"
@@ -8,6 +15,7 @@ category = "Engineering"
 "omni.usd" = {}
 "omni.ui" = {}
 
+# Load the shared checker and the Kit integration as extension Python modules.
 [[python.module]]
 name = "checker_core"
 

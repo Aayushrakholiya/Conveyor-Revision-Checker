@@ -1,4 +1,12 @@
+# FILE : kit_smoke.py
+# PROJECT : Conveyor Parts and Revision Checker
+# PROGRAMMER : Ayushkumar Rakholiya
+# FIRST VERSION : 2026-12-12
+# DESCRIPTION :
+# Check sample stage occurrences and bracket selection inside the Kit Script Editor.
+
 """Run in the Kit Script Editor with the sample scene open and extension enabled."""
+
 import omni.usd
 from conveyor_kit.extension import read_scene
 

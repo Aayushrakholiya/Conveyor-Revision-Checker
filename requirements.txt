@@ -1,2 +1,9 @@
+# FILE : requirements.txt
+# PROJECT : Conveyor Parts and Revision Checker
+# PROGRAMMER : Ayushkumar Rakholiya
+# FIRST VERSION : 2026-12-12
+# DESCRIPTION :
+# List optional dependencies for serving inventory through FastAPI and Uvicorn.
+
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
